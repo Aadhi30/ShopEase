@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ShopEase - Products</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <div class="logo">ShopEase</div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="Products.html">Products</a>
+            <a href="Contacts.html">Contact</a>
+            <a href="Cart.html" class="cart">
+                🛒 Cart (<span class="cart-count">0</span>)
+            </a>
+        </nav>
+    </header>
+
+    <!-- Products Heading -->
+    <section class="page-heading">
+        <h1>Our Products</h1>
+        <p>Browse our collection and find what you need.</p>
+    </section>
+
+    <!-- Products Area -->
+    <section class="product-section">
+
+        <!-- Filters -->
+        <aside class="filters">
+            <h2>Filters</h2>
+
+            <!-- Category Filter -->
+            <div class="filter-group">
+                <h3>Category</h3>
+
+                <label>
+                    <input type="radio" name="category" value="all" checked>
+                    All
+                </label>
+
+                <label>
+                    <input type="radio" name="category" value="electronics">
+                    Electronics
+                </label>
+
+                <label>
+                    <input type="radio" name="category" value="shoes">
+                    Shoes
+                </label>
+
+                <label>
+                    <input type="radio" name="category" value="accessories">
+                    Accessories
+                </label>
+            </div>
+
+            <!-- Price Filter -->
+            <div class="filter-group">
+                <h3>Price</h3>
+
+                <label>
+                    <input type="radio" name="price" value="all" checked>
+                    All Prices
+                </label>
+
+                <label>
+                    <input type="radio" name="price" value="low">
+                    Under ₹3,000
+                </label>
+
+                <label>
+                    <input type="radio" name="price" value="medium">
+                    ₹3,000 - ₹20,000
+                </label>
+
+                <label>
+                    <input type="radio" name="price" value="high">
+                    Above ₹20,000
+                </label>
+            </div>
+        </aside>
+
+        <!-- Dynamic Products Container -->
+        <!-- Products will be fetched from the Spring Boot backend -->
+        <div class="products" id="product-list">
+            <p id="product-message">Loading products...</p>
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h3>ShopEase</h3>
+
+        <p>Your one-stop online shopping destination.</p>
+
+        <p class="copyright">
+            © 2026 ShopEase. All Rights Reserved.
+        </p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="demo-api.js"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>

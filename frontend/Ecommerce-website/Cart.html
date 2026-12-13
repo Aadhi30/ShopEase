@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart | ShopEase</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .cart-page {
+            width: min(1100px, 92%);
+            margin: 35px auto 55px;
+            color: #222;
+        }
+
+        .cart-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .cart-heading h1 { margin-bottom: 8px; }
+        .cart-heading p { color: #666; }
+
+        .cart-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 320px;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .cart-panel, .summary-panel {
+            background: #fff;
+            border: 1px solid #e5e5e5;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0,0,0,.04);
+        }
+
+        .cart-panel { overflow: hidden; }
+
+        .cart-panel-header {
+            padding: 18px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cart-panel-header h2, .summary-panel h2 {
+            font-size: 1.1rem;
+            margin: 0;
+        }
+
+        .cart-items { padding: 0 18px; }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto auto;
+            gap: 15px;
+            align-items: center;
+            padding: 22px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item:last-child { border-bottom: none; }
+
+        .cart-item-name { margin: 0 0 7px; font-size: 1rem; }
+        .cart-item-meta { margin: 0; color: #777; font-size: .9rem; }
+        .cart-item-subtotal { font-weight: bold; white-space: nowrap; }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            overflow: hidden;
+        }
+
+        .quantity-control button {
+            width: 34px;
+            height: 36px;
+            border: none;
+            cursor: pointer;
+            background: #f5f5f5;
+            font-size: 18px;
+        }
+
+        .quantity-control button:disabled { opacity: .5; }
+
+        .quantity-value {
+            min-width: 32px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .cart-remove {
+            margin-top: 9px;
+            border: none;
+            background: none;
+            color: #c62828;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .summary-panel {
+            padding: 22px;
+            position: sticky;
+            top: 20px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 18px 0;
+            color: #555;
+        }
+
+        .summary-total {
+            border-top: 1px solid #eee;
+            padding-top: 18px;
+            color: #222;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        .cart-primary-button, .cart-secondary-button {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            margin-top: 12px;
+            border-radius: 7px;
+            text-align: center;
+            font: inherit;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .cart-primary-button {
+            background: #222;
+            border: 1px solid #222;
+            color: white;
+        }
+
+        .cart-primary-button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        .cart-secondary-button {
+            background: white;
+            border: 1px solid #ddd;
+            color: #222;
+        }
+
+        .cart-link { color: inherit; text-decoration: none; }
+
+        .cart-clear-button {
+            border: none;
+            background: none;
+            color: #c62828;
+            cursor: pointer;
+        }
+
+        .cart-status { padding: 25px 18px; color: #666; }
+        .cart-status.error { color: #c62828; }
+        .cart-note { font-size: .84rem; color: #777; line-height: 1.5; }
+
+        @media (max-width: 800px) {
+            .cart-layout { grid-template-columns: 1fr; }
+            .summary-panel { position: static; }
+        }
+
+        @media (max-width: 550px) {
+            .cart-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .cart-item {
+                grid-template-columns: minmax(0, 1fr) auto;
+                gap: 12px;
+            }
+
+            .cart-item-main { grid-column: 1 / -1; }
+            .cart-item-subtotal { justify-self: end; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <a class="cart-link" href="index.html">ShopEase</a>
+        </div>
+
+        <nav class="navbar" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="Products.html">Products</a>
+            <a href="Contacts.html">Contact</a>
+            <a href="Cart.html" class="cart">
+                🛒 Cart (<span class="cart-count">0</span>)
+            </a>
+        </nav>
+    </header>
+
+    <main class="cart-page">
+
+        <div class="cart-heading">
+            <div>
+                <h1>Your Shopping Cart</h1>
+                <p>Review your items before checkout.</p>
+            </div>
+
+            <a class="cart-link" href="Products.html">
+                ← Continue shopping
+            </a>
+        </div>
+
+        <div class="cart-layout">
+
+            <section class="cart-panel">
+                <div class="cart-panel-header">
+                    <h2>Cart items <span id="cart-item-count">(0)</span></h2>
+
+                    <button
+                        type="button"
+                        id="clear-cart-button"
+                        class="cart-clear-button"
+                        disabled>
+                        Clear cart
+                    </button>
+                </div>
+
+                <div id="cart-items" class="cart-items" aria-live="polite">
+                    <p class="cart-status">Loading your cart...</p>
+                </div>
+            </section>
+
+            <aside class="summary-panel">
+                <h2>Order Summary</h2>
+
+                <div class="summary-row">
+                    <span>Items subtotal</span>
+                    <span id="cart-subtotal">₹0.00</span>
+                </div>
+
+                <div class="summary-row">
+                    <span>Shipping</span>
+                    <span>Calculated at checkout</span>
+                </div>
+
+                <div class="summary-row summary-total">
+                    <span>Total</span>
+                    <span id="cart-total">₹0.00</span>
+                </div>
+
+                <button
+                    type="button"
+                    id="checkout-button"
+                    class="cart-primary-button"
+                    disabled>
+                    Proceed to Checkout
+                </button>
+
+                <a class="cart-secondary-button" href="Products.html">
+                    Continue Shopping
+                </a>
+
+                <p class="cart-note">
+                    Your cart is saved by the ShopEase backend.
+                </p>
+
+                <p id="cart-summary-message" class="cart-note" role="status"></p>
+            </aside>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 ShopEase. All rights reserved.</p>
+    </footer>
+
+    <script src="demo-api.js"></script>
+    <script src="script.js"></script>
+<script src="Cart.js"></script>
+</body>
+</html>

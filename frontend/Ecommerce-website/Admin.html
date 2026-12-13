@@ -1,0 +1,192 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase | Admin Panel</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <div id="login-screen" class="login-screen">
+        <form id="login-form" class="login-card">
+            <div class="brand-mark">S</div>
+            <h1>ShopEase Admin</h1>
+            <p>Sign in to manage your store</p>
+
+            <label for="username">Admin username</label>
+            <input id="username" type="text" autocomplete="username" required>
+            
+            <label for="password">Admin password</label>
+            <div class="password-field">
+            <input id="password" type="password"
+           autocomplete="current-password" required>
+
+            <button type="button" id="toggle-password"
+            class="password-toggle"
+            aria-label="Show password">Show</button>
+            </div>
+
+
+            <button type="submit" id="login-button">Sign In</button>
+            <p id="login-message" class="message" role="status"></p>
+        </form>
+    </div>
+
+    <div id="admin-app" class="admin-app" hidden>
+        <aside class="sidebar">
+            <a class="sidebar-brand" href="index.html">
+                <span class="brand-mark">S</span>
+                <span>ShopEase<small>ADMIN PANEL</small></span>
+            </a>
+
+            <nav>
+                <a href="#dashboard" class="nav-link active">▦ Dashboard</a>
+                <a href="#products-section" class="nav-link">▤ Products</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="index.html" class="nav-link">↗ View Store</a>
+                <button id="logout-button" class="logout-button">↪ Sign Out</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">STORE MANAGEMENT</p>
+                    <h1>Dashboard</h1>
+                </div>
+                <span class="admin-badge">● Admin</span>
+            </header>
+
+            <section id="dashboard" class="welcome-section">
+                <div>
+                    <h2>Welcome back!</h2>
+                    <p>Here's what's happening with your store today.</p>
+                </div>
+                <button id="refresh-button" class="secondary-button">
+                    ↻ Refresh
+                </button>
+            </section>
+
+            <p id="app-message" class="message" role="status"></p>
+
+            <section class="stats-grid">
+                <article class="stat-card">
+                    <div class="stat-icon purple">▤</div>
+                    <p>Total Products</p>
+                    <h2 id="total-products">—</h2>
+                    <span>Products in your catalogue</span>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon green">▦</div>
+                    <p>Total Stock Units</p>
+                    <h2 id="total-stock">—</h2>
+                    <span>Units available in inventory</span>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon red">!</div>
+                    <p>Out of Stock</p>
+                    <h2 id="out-of-stock">—</h2>
+                    <span>Products needing restock</span>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon orange">⌁</div>
+                    <p>Low Stock</p>
+                    <h2 id="low-stock">—</h2>
+                    <span>Products with 5 or fewer units</span>
+                </article>
+            </section>
+
+            <section id="products-section" class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h2>Product Management</h2>
+                        <p>Add, update and manage your store products.</p>
+                    </div>
+                    <button id="add-product-button" class="primary-button">
+                        + Add Product
+                    </button>
+                </div>
+
+                <div class="table-toolbar">
+                    <input id="product-search" type="search"
+                           placeholder="Search products by name or category...">
+                    <span id="product-count">0 products</span>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="products-table-body">
+                            <tr><td colspan="6" class="empty-cell">
+                                Sign in to load products.
+                            </td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <dialog id="product-dialog" class="product-dialog">
+        <form id="product-form">
+            <div class="dialog-header">
+                <div>
+                    <p class="eyebrow">CATALOGUE</p>
+                    <h2 id="dialog-title">Add Product</h2>
+                </div>
+                <button type="button" id="close-dialog"
+                        class="close-button" aria-label="Close">×</button>
+            </div>
+
+            <input id="product-id" type="hidden">
+
+            <label for="product-name">Product name *</label>
+            <input id="product-name" type="text" required maxlength="150">
+
+            <label for="product-category">Category *</label>
+            <input id="product-category" type="text" required maxlength="100">
+
+            <label for="product-price">Price (₹) *</label>
+            <input id="product-price" type="number" min="0.01"
+                   step="0.01" required>
+
+            <label for="product-stock">Stock quantity *</label>
+            <input id="product-stock" type="number" min="0"
+                   step="1" required>
+
+            <label for="product-image">Image URL</label>
+            <input id="product-image" type="url" placeholder="https://...">
+
+            <label for="product-description">Description</label>
+            <textarea id="product-description" rows="3"></textarea>
+
+            <p id="form-message" class="message" role="status"></p>
+
+            <div class="dialog-actions">
+                <button type="button" id="cancel-product"
+                        class="secondary-button">Cancel</button>
+                <button type="submit" id="save-product"
+                        class="primary-button">Save Product</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="demo-api.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

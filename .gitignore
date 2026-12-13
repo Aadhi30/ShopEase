@@ -1,0 +1,9 @@
+**/target/
+**/.env
+**/.env.*
+**/application-local.properties
+**/*.log
+**/.settings/
+**/.classpath
+**/.project
+.DS_Store
